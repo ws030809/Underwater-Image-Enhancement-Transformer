@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Microsoft YaHei UI", -apple-system, sans-serif;
+  --font-mono: "Consolas", "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bg-black: #0A0A0F;
+  --color-bg-sidebar: #13131A;
+  --color-accent-cyan: #00D1B2;
+  --color-tech-blue: #007ACC;
+  --color-warning-red: #FF3366;
+  --color-success-green: #39FF14;
+  --color-text-main: #E0E0E0;
+  --color-text-dim: #888888;
+  --color-border-subtle: #2A2A35;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-black text-text-main font-sans antialiased overflow-hidden h-screen w-screen selection:bg-tech-blue/30;
+  }
+}
+
+.glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 209, 178, 0.5);
+}
+
+.glow-tech {
+  text-shadow: 0 0 10px rgba(0, 122, 204, 0.5);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-bg-sidebar;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border-subtle rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-[#444];
+}
+
+/* Specialty components */
+.inset-panel {
+  @apply bg-[#050505] border border-border-subtle rounded;
+}
+
+.sidebar-label {
+  @apply text-[11px] uppercase text-text-dim tracking-[1px] font-medium mb-1;
+}
+
